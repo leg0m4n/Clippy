@@ -1,0 +1,176 @@
+<?xml version="1.0" ?>
+<robot name="clippy_hand">
+  <link name="world"/>
+  <link name="forearm_link"/>
+  <joint name="forearm_link_fixed" type="fixed">
+    <parent link="world"/>
+    <child link="forearm_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+  <link name="base_link"/>
+  <joint name="base_link_fixed" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+  <link name="joint1_link"/>
+  <joint name="joint1" type="revolute">
+    <parent link="base_link"/>
+    <child link="joint1_link"/>
+    <origin xyz="-0.004092 -0.092801 -0.061709" rpy="0 0 0"/>
+    <axis xyz="-0.17365403131189805 0.984806720838727 0"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="10"/>
+  </joint>
+  <link name="joint2_link"/>
+  <joint name="joint2" type="revolute">
+    <parent link="joint1_link"/>
+    <child link="joint2_link"/>
+    <origin xyz="-0.002511 0.003009 0.000000" rpy="0 0 0"/>
+    <axis xyz="-0.9848056094472196 -0.17366033398934352 0"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="10"/>
+  </joint>
+  <link name="joint3_link"/>
+  <joint name="joint3" type="revolute">
+    <parent link="joint2_link"/>
+    <child link="joint3_link"/>
+    <origin xyz="-0.032537 0.003722 0.065527" rpy="0 0 0"/>
+    <axis xyz="-0.24704988031546504 0.88251669195031 -0.40016327300890076"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="10"/>
+  </joint>
+  <link name="joint8_link"/>
+  <joint name="joint8" type="revolute">
+    <parent link="joint3_link"/>
+    <child link="joint8_link"/>
+    <origin xyz="-0.014808 0.000928 0.026869" rpy="0 0 0"/>
+    <axis xyz="0.8036763311014811 0.4173356875552625 0.4241877870943938"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="10"/>
+  </joint>
+  <link name="joint13_link"/>
+  <joint name="joint13" type="revolute">
+    <parent link="joint8_link"/>
+    <child link="joint13_link"/>
+    <origin xyz="-0.007168 -0.017605 0.030899" rpy="0 0 0"/>
+    <axis xyz="0.8036763311014814 0.4173356875552619 0.42418778709439375"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="10"/>
+  </joint>
+  <link name="joint17_link"/>
+  <joint name="joint17" type="revolute">
+    <parent link="joint13_link"/>
+    <child link="joint17_link"/>
+    <origin xyz="0.006987 -0.035531 -0.000180" rpy="0 0 0"/>
+    <axis xyz="0.8036763311014814 0.4173356875552617 0.42418778709439414"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="10"/>
+  </joint>
+  <link name="joint4_link"/>
+  <joint name="joint4" type="revolute">
+    <parent link="joint2_link"/>
+    <child link="joint4_link"/>
+    <origin xyz="-0.012959 0.009775 0.070546" rpy="0 0 0"/>
+    <axis xyz="0.08582079110570746 -0.9309466821299097 0.35492684717460216"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="10"/>
+  </joint>
+  <link name="joint9_link"/>
+  <joint name="joint9" type="revolute">
+    <parent link="joint4_link"/>
+    <child link="joint9_link"/>
+    <origin xyz="-0.004792 0.004263 0.030016" rpy="0 0 0"/>
+    <axis xyz="0.9810583866107162 0.14106127080209732 0.13276354899020948"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="10"/>
+  </joint>
+  <link name="joint14_link"/>
+  <joint name="joint14" type="revolute">
+    <parent link="joint9_link"/>
+    <child link="joint14_link"/>
+    <origin xyz="-0.000816 -0.021685 0.029072" rpy="0 0 0"/>
+    <axis xyz="0.9810603952742886 0.1410538626915343 0.1327565766508557"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="10"/>
+  </joint>
+  <link name="joint18_link"/>
+  <joint name="joint18" type="revolute">
+    <parent link="joint14_link"/>
+    <child link="joint18_link"/>
+    <origin xyz="-0.006431 -0.033234 0.012863" rpy="0 0 0"/>
+    <axis xyz="0.9810603952742886 0.1410538626915339 0.1327565766508561"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="10"/>
+  </joint>
+  <link name="joint5_link"/>
+  <joint name="joint5" type="revolute">
+    <parent link="joint2_link"/>
+    <child link="joint5_link"/>
+    <origin xyz="0.006603 0.011731 0.072481" rpy="0 0 0"/>
+    <axis xyz="0 -0.9396923924862164 0.34202077057326596"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="10"/>
+  </joint>
+  <link name="joint10_link"/>
+  <joint name="joint10" type="revolute">
+    <parent link="joint5_link"/>
+    <child link="joint10_link"/>
+    <origin xyz="-0.000115 0.004380 0.030378" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="10"/>
+  </joint>
+  <link name="joint15_link"/>
+  <joint name="joint15" type="revolute">
+    <parent link="joint10_link"/>
+    <child link="joint15_link"/>
+    <origin xyz="0.000000 -0.008047 0.035375" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="10"/>
+  </joint>
+  <link name="joint19_link"/>
+  <joint name="joint19" type="revolute">
+    <parent link="joint15_link"/>
+    <child link="joint19_link"/>
+    <origin xyz="-0.009290 -0.021294 0.027776" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="10"/>
+  </joint>
+  <link name="joint6_link"/>
+  <joint name="joint6" type="revolute">
+    <parent link="joint2_link"/>
+    <child link="joint6_link"/>
+    <origin xyz="0.026165 0.009775 0.070546" rpy="0 0 0"/>
+    <axis xyz="-0.08582079110570746 -0.9309466821299097 0.35492684717460216"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="10"/>
+  </joint>
+  <link name="joint11_link"/>
+  <joint name="joint11" type="revolute">
+    <parent link="joint6_link"/>
+    <child link="joint11_link"/>
+    <origin xyz="0.004747 0.004269 0.030022" rpy="0 0 0"/>
+    <axis xyz="0.9799716949213304 -0.14314674490438362 -0.13843585726355065"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="10"/>
+  </joint>
+  <link name="joint16_link"/>
+  <joint name="joint16" type="revolute">
+    <parent link="joint11_link"/>
+    <child link="joint16_link"/>
+    <origin xyz="-0.003872 0.002813 0.037154" rpy="0 0 0"/>
+    <axis xyz="0.979978956031875 -0.14314780555169018 -0.1383833497947342"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="10"/>
+  </joint>
+  <link name="joint20_link"/>
+  <joint name="joint20" type="revolute">
+    <parent link="joint16_link"/>
+    <child link="joint20_link"/>
+    <origin xyz="0.002508 -0.014073 0.031948" rpy="0 0 0"/>
+    <axis xyz="0.9799864644510996 -0.1430953687030368 -0.13838441006260715"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="10"/>
+  </joint>
+  <link name="joint7_link"/>
+  <joint name="joint7" type="revolute">
+    <parent link="joint2_link"/>
+    <child link="joint7_link"/>
+    <origin xyz="0.034642 -0.024494 0.042480" rpy="0 0 0"/>
+    <axis xyz="0.45451637456328603 -0.7508492700648016 -0.4792079286666713"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="10"/>
+  </joint>
+  <link name="joint12_link"/>
+  <joint name="joint12" type="revolute">
+    <parent link="joint7_link"/>
+    <child link="joint12_link"/>
+    <origin xyz="0.007017 -0.018887 0.023155" rpy="0 0 0"/>
+    <axis xyz="-0.8793295105027228 -0.4640221719857306 -0.10706556806315877"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="10"/>
+  </joint>
+</robot>

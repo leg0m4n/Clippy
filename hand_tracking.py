@@ -147,6 +147,18 @@ class HandTracker:
         
         return landmark_list
     
+    def find_world_positions(self, hand_no=0):
+        """Extracts true 3D metric coordinates (x, y, z) in meters."""
+        landmark_list_3d = []
+        # Notice we use world_landmarks here!
+        if self.results.multi_hand_world_landmarks:
+            if len(self.results.multi_hand_world_landmarks) > hand_no:
+                hand = self.results.multi_hand_world_landmarks[hand_no]
+                for id, lm in enumerate(hand.landmark):
+                    # We keep x, y, and z exactly as they are (in meters)
+                    landmark_list_3d.append([id, lm.x, lm.y, lm.z])
+        return landmark_list_3d
+    
     def count_fingers(self, landmark_list):
         """
         Count raised fingers based on hand landmarks
